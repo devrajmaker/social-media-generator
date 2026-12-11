@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Social Media Content Generator</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">AI Social Media Studio</p>
+        <h1>Social Media Content Generator</h1>
+        <p class="subtitle">
+          Generate enhanced product visuals and captions using Claude, Nova Canvas,
+          Knowledge Base RAG, and Amazon Bedrock Guardrails.
+        </p>
+      </div>
+
+      <div class="auth-card">
+        <p id="authStatus" class="auth-status">Checking login status...</p>
+
+        <div class="auth-actions">
+          <button id="loginBtn" class="secondary-btn" type="button">
+            Login
+          </button>
+
+          <button id="logoutBtn" class="secondary-btn danger hidden" type="button">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Generate New Post</h2>
+        <p class="panel-description">
+          Upload a product image, describe the scene, and generate a final social media post.
+        </p>
+
+        <form id="generateForm">
+          <label>
+            Product Image
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" required />
+          </label>
+
+          <div id="imagePreviewWrapper" class="preview-wrapper hidden">
+            <img id="imagePreview" alt="Uploaded product preview" />
+          </div>
+
+          <label>
+            Product Name
+            <input
+              id="productName"
+              type="text"
+              placeholder="Example: Perfume bottle"
+              required
+            />
+          </label>
+
+          <label>
+            Brand
+            <select id="brand" required>
+              <option value="">Select brand</option>
+              <option value="Luxury Brand">Luxury Brand</option>
+              <option value="Fast Fashion Brand">Fast Fashion Brand</option>
+              <option value="Default">Default</option>
+            </select>
+          </label>
+
+          <label>
+            Scene Prompt
+            <textarea
+              id="scene"
+              rows="4"
+              placeholder="Example: Luxury hotel lobby with warm golden lighting"
+              required
+            ></textarea>
+          </label>
+
+          <label>
+            Style
+            <select id="style" required>
+              <option value="">Select style</option>
+              <option value="Photographic">Photographic</option>
+              <option value="Luxury editorial">Luxury editorial</option>
+              <option value="Minimal studio">Minimal studio</option>
+              <option value="Lifestyle campaign">Lifestyle campaign</option>
+              <option value="Premium e-commerce">Premium e-commerce</option>
+            </select>
+          </label>
+
+          <label>
+            Product Position
+            <select id="position" required>
+              <option value="middle-middle">Middle Center</option>
+              <option value="top-left">Top Left</option>
+              <option value="top-middle">Top Middle</option>
+              <option value="top-right">Top Right</option>
+              <option value="middle-left">Middle Left</option>
+              <option value="middle-right">Middle Right</option>
+              <option value="bottom-left">Bottom Left</option>
+              <option value="bottom-middle">Bottom Middle</option>
+              <option value="bottom-right">Bottom Right</option>
+            </select>
+          </label>
+
+          <button id="generateBtn" class="primary-btn" type="submit">
+            Generate Content
+          </button>
+        </form>
+
+        <div id="statusBox" class="status-box hidden"></div>
+      </section>
+
+      <section class="panel output-panel">
+        <h2>Generated Output</h2>
+
+        <div id="emptyState" class="empty-state">
+          Your generated image, caption, similar posts, and recommendations will appear here.
+        </div>
+
+        <div id="resultBox" class="hidden">
+          <div class="result-image-card">
+            <img id="generatedImage" alt="Generated product output" />
+          </div>
+
+          <div class="result-section highlight">
+            <h3>Final Post</h3>
+            <p id="finalPost"></p>
+          </div>
+
+          <div class="result-section">
+            <h3>Initial Post</h3>
+            <p id="initialPost"></p>
+          </div>
+
+          <div class="result-section">
+            <h3>Similar Posts Retrieved from Knowledge Base</h3>
+            <pre id="similarPosts"></pre>
+          </div>
+
+          <div class="result-section">
+            <h3>Claude Analysis</h3>
+            <p id="analysis"></p>
+          </div>
+
+          <div class="result-section">
+            <h3>Recommendations</h3>
+            <p id="recommendations"></p>
+          </div>
+
+          <details class="result-section">
+            <summary>Refined Nova Canvas Prompt</summary>
+            <p id="refinedPrompt"></p>
+          </details>
+
+          <details class="result-section">
+            <summary>Storage Details</summary>
+            <p><strong>Request ID:</strong> <span id="requestId"></span></p>
+            <p><strong>Generated Image S3:</strong> <span id="generatedImageS3"></span></p>
+            <p><strong>Metadata S3:</strong> <span id="metadataS3"></span></p>
+            <p><strong>KB Source S3:</strong> <span id="kbSourceS3"></span></p>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
